@@ -1,0 +1,466 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Share+Tech+Mono&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Orbitron', 'Share Tech Mono', monospace;
+  background: #0a0a0a;
+  min-height: 100vh;
+  padding: 20px;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Fondo de cuadrícula cyberpunk */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    linear-gradient(rgba(0, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 30px 30px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Efecto de escaneo */
+body::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 255, 255, 0.03) 50%,
+    transparent 100%
+  );
+  animation: scan 8s linear infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes scan {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+.app {
+  max-width: 1000px;
+  margin: 0 auto;
+  background: rgba(10, 10, 10, 0.85);
+  backdrop-filter: blur(10px);
+  border: 2px solid #00ffff;
+  border-radius: 0;
+  box-shadow: 
+    0 0 10px rgba(0, 255, 255, 0.3),
+    0 0 20px rgba(0, 255, 255, 0.2),
+    inset 0 0 10px rgba(0, 255, 255, 0.1);
+  overflow: hidden;
+  position: relative;
+  z-index: 1;
+  animation: glitchIn 0.5s ease-out;
+}
+
+@keyframes glitchIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.95);
+    filter: blur(5px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
+  }
+}
+
+/* Header cyberpunk */
+header {
+  background: linear-gradient(135deg, #00ffff10 0%, #ff00ff10 100%);
+  border-bottom: 2px solid #00ffff;
+  padding: 40px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+header::before {
+  content: '>_ CUE_SYSTEM';
+  position: absolute;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 12px;
+  color: #00ffff;
+  opacity: 0.5;
+  bottom: 10px;
+  right: 20px;
+  letter-spacing: 2px;
+}
+
+header::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(0, 255, 255, 0.1), transparent);
+  animation: shine 3s infinite;
+}
+
+@keyframes shine {
+  0% {
+    left: -100%;
+  }
+  20%, 100% {
+    left: 100%;
+  }
+}
+
+header h1 {
+  font-size: 2rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #00ffff, #ff00ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  margin-bottom: 10px;
+  text-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+  position: relative;
+}
+
+header p {
+  color: #00ffff;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* Main content */
+main {
+  padding: 40px;
+  position: relative;
+}
+
+/* Formulario cyberpunk */
+.form-container {
+  display: flex;
+  flex-direction: column;
+  gap: 35px;
+}
+
+form {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+}
+
+@media (max-width: 768px) {
+  form {
+    grid-template-columns: 1fr;
+  }
+  
+  main {
+    padding: 25px;
+  }
+}
+
+/* Grupos de formulario estilo cyberpunk */
+.form-group {
+  position: relative;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: #00ffff;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-family: 'Share Tech Mono', monospace;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 12px 16px;
+  background: #0a0a0a;
+  border: 1px solid #00ffff;
+  border-radius: 0;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+  font-family: 'Orbitron', monospace;
+  color: #00ffff;
+  outline: none;
+}
+
+.form-group input::placeholder {
+  color: #00ffff40;
+  font-family: 'Share Tech Mono', monospace;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: #ff00ff;
+  box-shadow: 
+    0 0 10px rgba(255, 0, 255, 0.3),
+    inset 0 0 5px rgba(255, 0, 255, 0.2);
+  background: #00ffff05;
+}
+
+.form-group input.error-input {
+  border-color: #ff0000;
+  box-shadow: 0 0 10px rgba(255, 0, 0, 0.3);
+  animation: errorPulse 0.5s ease-in-out;
+}
+
+@keyframes errorPulse {
+  0%, 100% {
+    border-color: #ff0000;
+  }
+  50% {
+    border-color: #ff6666;
+  }
+}
+
+.error-message {
+  display: block;
+  margin-top: 5px;
+  color: #ff0000;
+  font-size: 0.7rem;
+  font-family: 'Share Tech Mono', monospace;
+  letter-spacing: 1px;
+}
+
+/* CUE Display cyberpunk */
+.cue-display {
+  margin-top: 40px;
+  padding-top: 30px;
+  border-top: 1px dashed #00ffff;
+  position: relative;
+}
+
+.cue-display::before {
+  content: '<<< OUTPUT >>>';
+  position: absolute;
+  top: -12px;
+  left: 20px;
+  background: #0a0a0a;
+  padding: 0 10px;
+  color: #00ffff;
+  font-size: 0.7rem;
+  font-family: 'Share Tech Mono', monospace;
+  letter-spacing: 2px;
+}
+
+.cue-display h2 {
+  display: none;
+}
+
+.cue-box {
+  background: #0a0a0a;
+  border: 2px solid #00ffff;
+  padding: 30px;
+  text-align: center;
+  position: relative;
+  transition: all 0.3s ease;
+  overflow: hidden;
+}
+
+.cue-box::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(0, 255, 255, 0.1), transparent);
+  animation: scanLine 3s infinite;
+}
+
+@keyframes scanLine {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+.cue-box.success {
+  border-color: #ff00ff;
+  box-shadow: 
+    0 0 20px rgba(255, 0, 255, 0.3),
+    inset 0 0 20px rgba(255, 0, 255, 0.1);
+  animation: borderPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes borderPulse {
+  0%, 100% {
+    border-color: #ff00ff;
+    box-shadow: 0 0 20px rgba(255, 0, 255, 0.3);
+  }
+  50% {
+    border-color: #00ffff;
+    box-shadow: 0 0 30px rgba(0, 255, 255, 0.5);
+  }
+}
+
+.cue-text {
+  font-size: 1.8rem;
+  font-weight: bold;
+  font-family: 'Share Tech Mono', monospace;
+  color: #00ffff;
+  letter-spacing: 2px;
+  word-break: break-all;
+  position: relative;
+  z-index: 1;
+  text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+  animation: glitch 3s infinite;
+}
+
+@keyframes glitch {
+  0%, 100% {
+    text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+  }
+  95% {
+    text-shadow: -2px 0 #ff00ff, 2px 0 #00ffff;
+  }
+  96% {
+    text-shadow: 2px 0 #ff00ff, -2px 0 #00ffff;
+  }
+  97% {
+    text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+  }
+}
+
+.error-text {
+  font-size: 0.9rem;
+  color: #ff0000;
+  font-family: 'Share Tech Mono', monospace;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.placeholder-text {
+  font-size: 0.85rem;
+  color: #00ffff60;
+  font-family: 'Share Tech Mono', monospace;
+  letter-spacing: 1px;
+}
+
+/* Footer cyberpunk */
+footer {
+  background: #0a0a0a;
+  padding: 20px;
+  text-align: center;
+  border-top: 1px solid #00ffff;
+  position: relative;
+}
+
+footer p {
+  color: #00ffff80;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 1px;
+}
+
+footer::before {
+  content: '>_ SYSTEM_ONLINE';
+  position: absolute;
+  left: 20px;
+  bottom: 20px;
+  color: #00ffff40;
+  font-size: 0.6rem;
+  font-family: 'Share Tech Mono', monospace;
+}
+
+footer::after {
+  content: '>_ READY';
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  color: #00ffff40;
+  font-size: 0.6rem;
+  font-family: 'Share Tech Mono', monospace;
+}
+
+/* Botón de copiar cyberpunk */
+.copy-button {
+  margin-top: 20px;
+  padding: 10px 25px;
+  background: transparent;
+  border: 1px solid #00ffff;
+  color: #00ffff;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.copy-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(0, 255, 255, 0.3), transparent);
+  transition: left 0.5s;
+}
+
+.copy-button:hover {
+  background: #00ffff;
+  color: #0a0a0a;
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+}
+
+.copy-button:hover::before {
+  left: 100%;
+}
+
+/* Select personalizado cyberpunk */
+select {
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2300ffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'></polyline></svg>");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 12px;
+}
+
+/* Animación de carga cyberpunk */
+@keyframes blink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
+.cue-box.success .cue-text {
+  animation: blink 1s ease-in-out;
+}
